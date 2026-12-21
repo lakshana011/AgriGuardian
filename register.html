@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Create Farmer Account | AgriGuardian AI{% endblock %}
+{% block auth_content %}
+<div class="auth-page">
+  <section class="auth-visual"><a class="auth-brand" href="{{ url_for('login') }}"><span class="brand-mark">◈</span> AgriGuardian <b>AI</b></a>
+    <div class="auth-message"><p class="eyebrow">YOUR FARM. YOUR DATA.</p><h1>Start growing<br><em>with insight.</em></h1><p>Create your farmer account and bring your field information into one smart workspace.</p></div><div class="auth-decoration">🌿</div>
+  </section>
+  <section class="auth-panel"><div class="auth-card register-card"><div class="auth-icon">🌱</div><p class="eyebrow">GET STARTED</p><h2>Create account</h2><p class="muted">Set up your AgriGuardian farmer profile.</p>
+    <form method="POST">
+      <label>Farmer name</label><input name="name" placeholder="Enter your name" required>
+      <label>Phone number</label><input name="phone" inputmode="numeric" maxlength="10" placeholder="10-digit phone number" required>
+      <label>Village / Location</label><input name="village" placeholder="Enter your village" required>
+      <label>Password</label><input type="password" name="password" minlength="6" placeholder="At least 6 characters" required>
+      <label>Confirm password</label><input type="password" name="confirm_password" minlength="6" placeholder="Re-enter password" required>
+      <button class="primary-btn full-btn" type="submit">Create farmer account →</button>
+    </form>
+    <p class="auth-switch">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+  </div></section>
+</div>
+{% endblock %}

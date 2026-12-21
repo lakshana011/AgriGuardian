@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}AI Insights | AgriGuardian AI{% endblock %}
+{% block content %}
+<header class="page-heading"><p class="eyebrow">SMART FARMING GUIDANCE</p><h1>AI Insights</h1><p>Practical recommendations based on your saved field measurements.</p></header>
+{% if reports %}
+<div class="insight-grid">
+  <article class="panel insight-card"><span class="insight-symbol">💧</span><p class="eyebrow">IRRIGATION GUIDANCE</p><h2>{{ reports[0].irrigation }}</h2><small>Based on the latest moisture reading.</small></article>
+  <article class="panel insight-card"><span class="insight-symbol">🌾</span><p class="eyebrow">CROP SUGGESTION</p><h2>{{ reports[0].recommended_crop }}</h2><small>Confirm suitability with local agricultural guidance.</small></article>
+  <article class="panel insight-card"><span class="insight-symbol">🧪</span><p class="eyebrow">SOIL NUTRIENTS</p><h2>{{ reports[0].fertilizer }}</h2><small>Soil testing is recommended before fertilizer use.</small></article>
+  <article class="panel insight-card"><span class="insight-symbol">⚠</span><p class="eyebrow">FLOOD WATCH</p><h2>{{ reports[0].flood_risk }}</h2><small>Use local weather and field observations too.</small></article>
+</div>
+{% else %}<section class="panel empty-state"><span>✦</span><h2>Your insights will appear here</h2><p>Complete a field analysis to generate recommendations.</p><a class="primary-btn" href="{{ url_for('field_analysis') }}">Start field analysis →</a></section>{% endif %}
+<p class="disclaimer">These are rule-based demonstration suggestions, not validated AI predictions or a substitute for local agricultural advice.</p>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Field Analysis | AgriGuardian AI{% endblock %}
+{% block content %}
+<header class="page-heading"><p class="eyebrow">FIELD TOOLS</p><h1>Field Analysis</h1><p>Enter your field measurements to receive a preliminary analysis.</p></header>
+<section class="panel analysis-panel"><div class="panel-heading"><div><p class="eyebrow">FIELD INPUTS</p><h2>Soil and weather details</h2></div><span class="panel-icon">☷</span></div><p class="panel-intro">Enter your latest measurements.</p>
+<form id="analysis-form" class="analysis-form">
+  <div class="form-field"><label for="soil_moisture">Soil moisture (%)</label><input id="soil_moisture" name="soil_moisture" type="number" min="0" max="100" step="any" placeholder="e.g. 45" required></div>
+  <div class="form-field"><label for="temperature">Temperature (°C)</label><input id="temperature" name="temperature" type="number" min="-20" max="70" step="any" placeholder="e.g. 28" required></div>
+  <div class="form-field"><label for="humidity">Humidity (%)</label><input id="humidity" name="humidity" type="number" min="0" max="100" step="any" placeholder="e.g. 65" required></div>
+  <div class="form-field"><label for="water_level">Water level (%)</label><input id="water_level" name="water_level" type="number" min="0" max="100" step="any" placeholder="e.g. 40" required></div>
+  <div class="form-field"><label for="current_crop">Current crop (optional)</label><input id="current_crop" name="current_crop" type="text" placeholder="e.g. rice, cotton"></div>
+  <div class="form-actions"><button class="primary-btn lime-btn" type="submit">✣ &nbsp; Analyze field</button><button class="secondary-btn" type="reset">Clear inputs</button></div>
+</form>
+<div id="analysis-result" class="result-panel" hidden></div>
+</section>
+{% endblock %}

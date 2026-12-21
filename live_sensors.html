@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Live Sensors | AgriGuardian AI{% endblock %}
+{% block content %}
+<div><p class="eyebrow">HARDWARE MONITORING</p><h1>Live Sensor Readings</h1></div>
+
+<section class="sensor-grid">
+  <article class="sensor-card"><span class="sensor-icon">♧</span><label>Soil Moisture Raw</label><strong id="soil-raw">—</strong><small>ADC raw value (0–4095)</small></article>
+  <article class="sensor-card"><span class="sensor-icon blue">💧</span><label>Water Level Raw</label><strong id="water-raw">—</strong><small>ADC raw value (0–4095)</small></article>
+  <article class="sensor-card"><span class="sensor-icon">🌱</span><label>Soil Moisture</label><strong id="soil-moisture">—</strong><small>Calibrated estimate</small></article>
+  <article class="sensor-card"><span class="sensor-icon">🔌</span><label>Water Pump</label><strong id="pump-status">—</strong><small>Automatic relay control</small></article>
+  <article class="sensor-card"><span class="sensor-icon">♨</span><label>Soil Temperature</label><strong id="soil-temperature">—</strong><small>DS18B20 waterproof sensor</small></article>
+  <article class="sensor-card"><span class="sensor-icon">☀</span><label>Air Temperature</label><strong id="air-temperature">—</strong><small>DHT11 sensor</small></article>
+  <article class="sensor-card"><span class="sensor-icon">◌</span><label>Air Humidity</label><strong id="humidity">—</strong><small>Relative humidity</small></article>
+  <article class="sensor-card"><span class="sensor-icon">↻</span><label>Last Updated</label><strong class="time-value" id="updated-at">—</strong><small>Local device reading</small></article>
+</section>
+<section id="device-status" class="panel device-panel"><p class="eyebrow">DEVICE STATUS</p><h2>ESP32 sensor connection</h2><p>Connect your ESP32 through your local bridge and send readings to the protected sensor endpoint. Until a device is connected, this page will show the waiting state.</p></section>
+{% endblock %}

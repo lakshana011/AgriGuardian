@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Farmer Login | AgriGuardian AI{% endblock %}
+{% block auth_content %}
+<div class="auth-page">
+  <section class="auth-visual">
+    <a class="auth-brand" href="{{ url_for('login') }}"><span class="brand-mark">◈</span> AgriGuardian <b>AI</b></a>
+    <div class="auth-message"><p class="eyebrow">SMARTER AGRICULTURE</p><h1>Grow smarter.<br><em>Farm better.</em></h1><p>Monitor your farm, understand your soil and make informed farming decisions.</p></div>
+    <div class="auth-decoration">🌾</div>
+  </section>
+  <section class="auth-panel"><div class="auth-card">
+    <div class="auth-icon">🌱</div><p class="eyebrow">WELCOME BACK</p><h2>Farmer Login</h2><p class="muted">Sign in to access your farming dashboard.</p>
+    <form method="POST" action="{{ url_for('login') }}">
+      <label>Farmer ID / Phone Number</label><input type="text" name="farmer_id" placeholder="Enter Farmer ID or phone number" required autocomplete="username">
+      <label>Password</label><input type="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+      <button class="primary-btn full-btn" type="submit">Login to Dashboard <span>→</span></button>
+    </form>
+    <p class="auth-switch">Don't have an account? <a href="{{ url_for('register') }}">Create account</a></p>
+  </div></section>
+</div>
+{% endblock %}

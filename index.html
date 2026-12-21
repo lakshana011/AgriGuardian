@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | AgriGuardian AI{% endblock %}
+{% block content %}
+<header class="topbar"><div class="crumb">Workspace <span>/</span> <b>Dashboard</b></div><div class="demo-pill"><i></i> Demo system</div></header>
+<section class="hero">
+  <div class="hero-copy"><p class="eyebrow">✦ INTELLIGENT FARMING PLATFORM</p><h1>Grow smarter.<br><em>Farm better.</em></h1><p>Understand your field conditions and turn soil data into clear, practical farming guidance.</p><a class="primary-btn" href="{{ url_for('field_analysis') }}">Analyze your field <span>→</span></a></div>
+  <div class="hero-art"><div class="orbit"></div><div class="sprout">🌱</div><div class="float-tag tag-one">💧 <span>Soil moisture<br><b>Field data</b></span></div><div class="float-tag tag-two">✦ <span>AI engine<br><b>Ready to analyze</b></span></div><span class="sparkle">✦</span></div>
+</section>
+<div class="section-heading"><div><p class="eyebrow">FIELD OVERVIEW</p><h2>Your farm at a glance</h2></div><small>{{ 'Latest analysis' if report else 'No analysis yet' }}</small></div>
+<section class="metric-grid">
+  <article class="metric-card highlight"><div class="metric-top">Soil health score <span>♥</span></div><strong>{{ 'Good' if report and report.soil_health == 'Moderate moisture' else (report.soil_health if report else '--') }}</strong><small>/ field condition</small><div class="meter"><i style="width:{{ 78 if report else 0 }}%"></i></div></article>
+  <article class="metric-card"><div class="metric-top">Recommended crop <span>✦</span></div><strong class="metric-value">{{ report.recommended_crop if report else '--' }}</strong><small>Based on field values</small><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+  <article class="metric-card"><div class="metric-top">Water level <span>≋</span></div><strong>{{ (report.water_level|string + '%') if report else '--' }}</strong><small>Flood risk: {{ report.flood_risk if report else '--' }}</small><div class="wave-bars"><i></i><i></i><i></i><i></i><i></i></div></article>
+  <article class="metric-card"><div class="metric-top">Field alerts <span>♟</span></div><strong>{{ '1' if report and report.flood_risk != 'Low' else '--' }}</strong><small>Recommendations available</small><a class="tiny-link" href="{{ url_for('insights') }}">Explore insights ↗</a></article>
+</section>
+<section class="dashboard-lower">
+  <article class="panel field-preview"><div class="panel-heading"><div><p class="eyebrow">FIELD PARAMETERS</p><h2>Analyze your soil</h2></div><span class="panel-icon">☷</span></div><p>Enter your latest field measurements to receive a practical preliminary analysis.</p><div class="parameter-row"><span>Soil moisture</span><b>{{ (report.soil_moisture|string + '%') if report else 'Awaiting data' }}</b></div><div class="parameter-row"><span>Temperature</span><b>{{ (report.temperature|string + ' °C') if report else '--' }}</b></div><a class="text-link" href="{{ url_for('field_analysis') }}">Open field analysis →</a></article>
+  <article class="panel"><div class="panel-heading"><div><p class="eyebrow">SMART RECOMMENDATIONS</p><h2>Next best actions</h2></div><span class="panel-icon">☷</span></div>{% if report %}<ul class="recommend-list"><li>{{ report.irrigation }}</li><li>{{ report.fertilizer }}</li><li>Flood risk: {{ report.flood_risk }}</li></ul>{% else %}<p class="muted">Complete a field analysis to receive recommendations for your farm.</p><a class="text-link" href="{{ url_for('field_analysis') }}">Analyze your field →</a>{% endif %}</article>
+</section>
+{% endblock %}

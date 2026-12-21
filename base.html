@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}AgriGuardian AI{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+
+{% if session.get('farmer_id') %}
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <!-- LOGO -->
+        <a href="{{ url_for('dashboard') }}" class="navbar-brand">
+
+            <img
+                src="{{ url_for('static', filename='agriguardian-icon.svg') }}"
+                alt="AgriGuardian AI Logo"
+                class="logo-img"
+            >
+
+            <span>AgriGuardian AI</span>
+
+        </a>
+
+        <div class="side-label">WORKSPACE</div>
+
+        <!-- NAVIGATION -->
+        <nav class="side-nav">
+
+            <a class="{{ 'active' if active == 'dashboard' else '' }}"
+               href="{{ url_for('dashboard') }}">
+                <span>▦</span> Dashboard
+            </a>
+
+            {% if active == 'dashboard' %}
+
+                <a href="{{ url_for('insights') }}">
+                    <span>✣</span> AI Insights
+                </a>
+
+                <a href="{{ url_for('field_analysis') }}">
+                    <span>♧</span> Field Analysis
+                </a>
+
+                <a class="{{ 'active' if active == 'crop_report' else '' }}"
+                   href="{{ url_for('crop_report') }}">
+                    <span>▤</span> Crop Report
+                </a>
+
+                <a href="{{ url_for('live_sensors') }}">
+                    <span>◉</span> Live Sensors
+                </a>
+
+            {% elif active == 'live_sensors' %}
+
+                <a class="active" href="{{ url_for('live_sensors') }}">
+                    <span>♧</span> Live Sensors
+                </a>
+
+                <a href="{{ url_for('live_sensors') }}#device-status">
+                    <span>◉</span> Device Status
+                </a>
+
+                <a href="{{ url_for('field_analysis') }}">
+                    <span>⚗</span> Field Analysis
+                </a>
+
+            {% else %}
+
+                <a class="{{ 'active' if active == 'insights' else '' }}"
+                   href="{{ url_for('insights') }}">
+                    <span>✦</span> AI Insights
+                </a>
+
+                <a class="{{ 'active' if active == 'field_analysis' else '' }}"
+                   href="{{ url_for('field_analysis') }}">
+                    <span>⚗</span> Field Analysis
+                </a>
+
+                <a class="{{ 'active' if active == 'crop_report' else '' }}"
+                   href="{{ url_for('crop_report') }}">
+                    <span>▤</span> Crop Report
+                </a>
+
+                <a href="{{ url_for('live_sensors') }}">
+                    <span>◉</span> Live Sensors
+                </a>
+
+            {% endif %}
+
+        </nav>
+
+        <!-- SIDEBAR BOTTOM -->
+        <div class="sidebar-bottom">
+
+            <div class="system-status">
+                <span class="pulse"></span>
+
+                <div>
+                    <b>System Ready</b>
+                    <small>AgriGuardian workspace</small>
+                </div>
+            </div>
+
+            <div class="profile-mini">
+
+                <span class="avatar">
+                    {{ (session.get('farmer_name') or 'F')[0]|upper }}
+                </span>
+
+                <div>
+                    <b>{{ session.get('farmer_name', 'Farmer') }}</b>
+                    <small>Field owner · {{ session.get('farmer_id') }}</small>
+                </div>
+
+            </div>
+
+            <a class="logout-link" href="{{ url_for('logout') }}">
+                ↪ &nbsp; Sign out
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-area">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                <div class="flash-stack">
+
+                    {% for category, message in messages %}
+
+                        <div class="flash {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+</div>
+
+{% else %}
+
+    <!-- LOGIN / REGISTER PAGES -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            <div class="auth-flashes">
+
+                {% for category, message in messages %}
+
+                    <div class="flash {{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    {% endwith %}
+
+    {% block auth_content %}{% endblock %}
+
+{% endif %}
+
+<!-- JAVASCRIPT -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

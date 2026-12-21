@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Crop Report | AgriGuardian AI{% endblock %}
+{% block content %}
+<header class="page-heading"><p class="eyebrow">YOUR FIELD HISTORY</p><h1>Crop Reports</h1><p>Review the latest analyses saved for your farm.</p></header>
+<section class="panel report-panel">
+{% if reports %}
+  {% for r in reports %}
+  <article class="report-entry"><div class="report-date"><b>{{ r.created_at }}</b><small>Field analysis #{{ r.id }}</small></div><div class="report-stats"><span>Moisture <b>{{ r.soil_moisture }}%</b></span><span>Temperature <b>{{ r.temperature }}°C</b></span><span>Humidity <b>{{ r.humidity }}%</b></span><span>Water <b>{{ r.water_level }}%</b></span></div><h3>Suggested crop: {{ r.recommended_crop }}</h3><p>{{ r.irrigation }}</p><p>{{ r.fertilizer }}</p><span class="risk-chip">Flood risk: {{ r.flood_risk }}</span></article>
+  {% endfor %}
+{% else %}<div class="empty-state"><span>🌱</span><h2>No crop reports yet</h2><p>Run your first field analysis to create a report.</p><a class="primary-btn" href="{{ url_for('field_analysis') }}">Analyze your field →</a></div>{% endif %}
+</section>
+{% endblock %}
